@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Persentase Perempuan Berusia 15-19 Tahun yang Pernah Hamil</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Schoolbell&family=Permanent+Marker&display=swap">
+<style>
+:root{--ink:#2a2622;--pink:#ff4f9a;--blue:#2f7bff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:#fff;color:var(--ink);font-family:'Gochi Hand','Comic Sans MS','Chalkboard SE',cursive;font-size:19px}
+h1{font-family:'Schoolbell','Comic Sans MS','Chalkboard SE',cursive;font-weight:400;font-size:clamp(26px,6.5vw,42px);line-height:1.1;text-align:center;margin:6px 8px 22px;transform:rotate(-1deg)}
+h1 span{display:inline-block}
+h1 .k{color:#d90f1e;text-shadow:2px 2px 0 #5a0008;transform:rotate(1.5deg)}
+h1 .pr{color:var(--pink)}
+footer{text-align:center;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-size:15px;margin:6px 8px 0;line-height:1.4}
+.wrap{max-width:760px;margin:0 auto;padding:18px 14px 28px}
+.card{position:relative;background:#fff;padding:26px 22px 16px}
+#frame{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.legend{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;align-items:center;gap:4px 8px;margin:0 0 6px}
+.legend .lg{white-space:nowrap;text-align:left;font-size:clamp(13px,3.6vw,17px);padding:2px 4px}
+.legend .lg .sw{width:14px;height:14px;border-width:2.5px;margin-right:4px;vertical-align:-2px}
+@media (max-width:560px){.legend{grid-template-columns:repeat(2,1fr)}}
+.lg{font:inherit;color:inherit;background:none;border:0;padding:2px 6px;cursor:pointer;border-radius:10px;transition:opacity .2s,transform .15s}
+.lg:hover{transform:rotate(-2deg) scale(1.05)}
+.lg.off{opacity:.4}
+.sw{display:inline-block;width:18px;height:18px;border:3px solid var(--ink);border-radius:40% 60% 50% 50%;vertical-align:-3px;margin-right:6px}
+.lg .sw{animation:blink 1.1s ease-in-out infinite}
+.lg:nth-child(2) .sw{animation-delay:.25s}.lg:nth-child(3) .sw{animation-delay:.5s}.lg:nth-child(4) .sw{animation-delay:.75s}
+@keyframes blink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.2;transform:scale(.75)}}
+.unit{grid-column:1/-1;text-align:right;font-size:14px;opacity:.75}
+.cbox{position:relative}
+#chart svg{width:100%;height:auto;display:block;overflow:visible}
+svg text{font-family:'Gochi Hand','Comic Sans MS',cursive}
+.lbl{font-family:'Permanent Marker',cursive;font-size:12px}
+.bar{transition:opacity .25s;cursor:pointer}
+.dim{opacity:.12}
+.bar rect{transform-box:fill-box;transform-origin:bottom;animation:grow .8s cubic-bezier(.3,1.6,.5,1) both}
+.bar:hover rect{stroke-width:4.5}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+#pop{position:absolute;z-index:5;background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:16px 6px 16px 8px;padding:6px 12px;box-shadow:3px 3px 0 var(--ink);pointer-events:none;font-size:18px;white-space:nowrap;line-height:1.25}
+#pop[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Persentase <span class="pr">Perempuan</span> Berusia 15-19 Tahun yang <span class="k">Pernah Hamil</span></h1>
+<div class="card" id="card">
+<svg id="frame" aria-hidden="true"></svg>
+<div class="legend" id="legend"></div>
+<div class="cbox" id="cbox"><div id="chart"></div><div id="pop" hidden></div></div>
+</div>
+<footer>Sumber: BPS | Data Visual Interaktif: Dieqy Hasbi Widhana</footer>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<filter id="crayon" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="3" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="5"/></filter>
+</defs></svg>
+
+<script>
+const D=[
+ {y:2022,v:{sb:17.78,st:22.00,sg:12.37,sbd:18.93}},
+ {y:2023,v:{sb:14.51,st:21.03,sg:12.59,sbd:15.13}},
+ {y:2024,v:{sb:11.80,st:22.55,sg:14.25,sbd:15.48}},
+ {y:2025,v:{sb:11.62,st:23.30,sg:17.31,sbd:18.96}}];
+const KEYS=['sb','st','sg','sbd'];
+const NAME={sb:'Sumba Barat',st:'Sumba Timur',sg:'Sumba Tengah',sbd:'Sumba Barat Daya'};
+const COL={sb:'#ff4f9a',st:'#2f7bff',sg:'#ffb000',sbd:'#22b573'};
+const $=s=>document.querySelector(s);
+const fmt=n=>n.toFixed(2).replace('.',',');
+const W=640,H=370,L=30,R=30,T=44,B=44,PW=W-L-R,PH=H-T-B,MAX=26;
+const Y=v=>T+PH-v/MAX*PH,CX=i=>L+PW/4*(i+.5);
+const REL=(i,k)=>(D[i+1].v[k]-D[i].v[k])/D[i].v[k]*100;
+let focus=null;
+
+$('#legend').innerHTML=KEYS.map(k=>`<button class="lg" data-k="${k}" aria-pressed="false"><i class="sw" style="background:${COL[k]}"></i>${NAME[k]}</button>`).join('')+'<span class="unit">Angka dalam persen (%)</span>';
+$('#legend').addEventListener('click',e=>{
+ const b=e.target.closest('.lg');if(!b)return;
+ focus=focus===b.dataset.k?null:b.dataset.k;
+ document.querySelectorAll('#chart [data-k]').forEach(el=>el.classList.toggle('dim',!!focus&&el.dataset.k!==focus));
+ document.querySelectorAll('.lg').forEach(x=>{const on=x.dataset.k===focus;x.classList.toggle('off',!!focus&&!on);x.setAttribute('aria-pressed',on)});
+ hidePop();
+});
+
+function draw(){
+ let base=`<path d="M${L} ${Y(0)}H${W-R}" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" filter="url(#crayon)"/>`;
+ D.forEach((d,i)=>{base+=`<text x="${CX(i)}" y="${H-14}" text-anchor="middle" fill="var(--ink)" font-size="22" style="font-family:'Permanent Marker',cursive">${d.y}</text>`});
+ let bars='';const pos={},bw=30,gap=4;KEYS.forEach(k=>pos[k]=[]);
+ D.forEach((d,i)=>KEYS.forEach((key,j)=>{
+  const v=d.v[key],x=CX(i)-(4*bw+3*gap)/2+j*(bw+gap),cx=x+bw/2,h=v/MAX*PH;
+  pos[key][i]={x:cx,y:Y(v)};
+  bars+=`<g class="bar" data-k="${key}" data-i="${i}"><rect x="${x}" y="${Y(v)}" width="${bw}" height="${h}" rx="5" fill="${COL[key]}" stroke="var(--ink)" stroke-width="3" filter="url(#crayon)" style="animation-delay:${(i*4+j)*.05}s"/><text class="lbl" transform="translate(${cx+4} ${Y(v)-8}) rotate(-90)" fill="var(--ink)">${fmt(v)}</text></g>`}));
+ $('#chart').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Grafik persentase perempuan usia 15-19 tahun yang pernah hamil di empat kabupaten Sumba, 2022 sampai 2025">${base}${bars}</svg>`;
+}
+
+/* popup */
+function hidePop(){$('#pop').hidden=true}
+function showPop(g,e){
+ const key=g.dataset.k,i=+g.dataset.i,v=D[i].v[key],p=$('#pop');
+ let ch='Tahun pertama dalam data';
+ if(i>0){const pv=D[i-1].v[key],df=v-pv,rel=df/pv*100,up=df>=0;
+  ch=`${up?'⬆ Naik':'⬇ Turun'} <b>${fmt(Math.abs(df))}</b> poin dari ${D[i-1].y} (${fmt(pv)}%)<br>${up?'+':'−'}${Math.abs(rel).toFixed(1).replace('.',',')}% dari angka ${D[i-1].y}`}
+ p.innerHTML=`<i class="sw" style="background:${COL[key]};width:13px;height:13px;margin-right:5px"></i><b>${NAME[key]}</b> · ${D[i].y}<br>Persentase: <b>${fmt(v)}%</b><br>${ch}`;
+ p.hidden=false;
+ const br=$('#cbox').getBoundingClientRect(),w=p.offsetWidth;
+ let x=e.clientX-br.left;x=Math.max(w/2+4,Math.min(br.width-w/2-4,x));
+ p.style.left=x+'px';p.style.transform='translateX(-50%)';
+ const cy=e.clientY-br.top,above=cy-p.offsetHeight-16;
+ p.style.top=(above>0?above:cy+22)+'px';
+}
+$('#cbox').addEventListener('mousemove',e=>{const g=e.target.closest('.bar');g?showPop(g,e):hidePop()});
+$('#cbox').addEventListener('mouseleave',hidePop);
+$('#cbox').addEventListener('click',e=>{const g=e.target.closest('.bar');g?showPop(g,e):hidePop()});
+
+/* garis tepi coretan */
+function frame(){
+ const c=$('#card'),w=c.offsetWidth,h=c.offsetHeight,f=$('#frame');
+ let seed=7;const r=()=>{seed=(seed*16807)%2147483647;return seed/1073741823-1};
+ const ln=(x1,y1,x2,y2,a)=>{const dx=x2-x1,dy=y2-y1;return `M${x1} ${y1}C${x1+dx*.33+r()*a} ${y1+dy*.33+r()*a} ${x1+dx*.66+r()*a} ${y1+dy*.66+r()*a} ${x2} ${y2}`};
+ let s='';
+ [[8,5,4.5],[13,9,2.6]].forEach(([m,a,sw])=>{
+  const o=()=>6+Math.abs(r())*10,j=()=>r()*3;
+  const d=ln(m-o(),m+j(),w-m+o(),m+j(),a)+ln(w-m+j(),m-o(),w-m+j(),h-m+o(),a)+ln(w-m+o(),h-m+j(),m-o(),h-m+j(),a)+ln(m+j(),h-m+o(),m+j(),m-o(),a);
+  s+=`<path d="${d}" fill="none" stroke="var(--ink)" stroke-width="${sw}" stroke-linecap="round" filter="url(#crayon)"/>`;
+ });
+ f.setAttribute('viewBox',`0 0 ${w} ${h}`);f.innerHTML=s;
+}
+draw();frame();
+if(window.ResizeObserver)new ResizeObserver(frame).observe($('#card'));else addEventListener('resize',frame);
+</script>
+</body>
+</html>
