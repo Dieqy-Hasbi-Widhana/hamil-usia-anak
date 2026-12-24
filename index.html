@@ -6,17 +6,17 @@
 <title>Persentase Perempuan Berusia 15-19 Tahun yang Pernah Hamil</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Schoolbell&family=Permanent+Marker&display=swap">
 <style>
-:root{--ink:#2a2622;--pink:#ff4f9a;--blue:#2f7bff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--ink:#2a2622;--pink:#ff4f9a;--blue:#2f7bff;--bg:#f5efe2;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:#fff;color:var(--ink);font-family:'Gochi Hand','Comic Sans MS','Chalkboard SE',cursive;font-size:19px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Gochi Hand','Comic Sans MS','Chalkboard SE',cursive;font-size:19px}
 h1{font-family:'Schoolbell','Comic Sans MS','Chalkboard SE',cursive;font-weight:400;font-size:clamp(26px,6.5vw,42px);line-height:1.1;text-align:center;margin:6px 8px 22px;transform:rotate(-1deg)}
 h1 span{display:inline-block}
 h1 .k{color:#d90f1e;text-shadow:2px 2px 0 #5a0008;transform:rotate(1.5deg)}
 h1 .pr{color:var(--pink)}
 footer{text-align:center;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-size:15px;margin:6px 8px 0;line-height:1.4}
 .wrap{max-width:760px;margin:0 auto;padding:18px 14px 28px}
-.card{position:relative;background:#fff;padding:26px 22px 16px}
+.card{position:relative;background:var(--bg);padding:26px 22px 16px}
 #frame{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 .legend{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;align-items:center;gap:4px 8px;margin:0 0 6px}
 .legend .lg{white-space:nowrap;text-align:left;font-size:clamp(13px,3.6vw,17px);padding:2px 4px}
@@ -39,7 +39,7 @@ svg text{font-family:'Gochi Hand','Comic Sans MS',cursive}
 .bar rect{transform-box:fill-box;transform-origin:bottom;animation:grow .8s cubic-bezier(.3,1.6,.5,1) both}
 .bar:hover rect{stroke-width:4.5}
 @keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
-#pop{position:absolute;z-index:5;background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:16px 6px 16px 8px;padding:6px 12px;box-shadow:3px 3px 0 var(--ink);pointer-events:none;font-size:18px;white-space:nowrap;line-height:1.25}
+#pop{position:absolute;z-index:5;background:var(--bg);color:var(--ink);border:3px solid var(--ink);border-radius:16px 6px 16px 8px;padding:6px 12px;box-shadow:3px 3px 0 var(--ink);pointer-events:none;font-size:18px;white-space:nowrap;line-height:1.25}
 #pop[hidden]{display:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
